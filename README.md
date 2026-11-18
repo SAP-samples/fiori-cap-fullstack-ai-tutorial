@@ -1,3 +1,5 @@
+[![REUSE status](https://api.reuse.software/badge/github.com/SAP-samples/fiori-cap-fullstack-ai-tutorial)](https://api.reuse.software/info/github.com/SAP-samples/fiori-cap-fullstack-ai-tutorial)
+
 # Build a SAP Fiori Elements App using AI on SAP Business Application Studio (CAP)
 
 ## Overview
