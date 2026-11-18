@@ -1,97 +1,84 @@
 # Getting Started - Set up your AI Development Environment
 
-As a participant of the hands-on tutorial, you will use **Visual Studio Code** on your local machine as your development environment.
+In this exercise you will set up SAP Business Application Studio (SBAS) as your development environment and configure GitHub Copilot as your AI assistant.
 
-## Install Visual Studio Code
+## Onboard SAP Business Application Studio
 
-1. Download and install Visual Studio Code from the official site: https://code.visualstudio.com/.
+If you don't have access to SAP Business Application Studio yet, follow the official tutorial to onboard it in your SAP BTP Trial account:
 
-2. Launch VS Code once installation is complete.
+👉 [Set Up SAP Business Application Studio for Development](https://developers.sap.com/tutorials/appstudio-onboarding)
 
-## Install Prerequisites
+This tutorial walks you through:
 
-Install the following tools so that VS Code can build and run the SAP Fiori / CAP projects used in this tutorial.
+- Logging into SAP BTP Trial
+- Enabling Cloud Foundry
+- Checking the required entitlements
+- Launching SAP Business Application Studio for the first time
 
-### GitHub Copilot access
+> [!TIP]
+> Bookmark the SAP Business Application Studio dev space manager page once you reach it — you will come back to it in every exercise.
 
-A GitHub account with access to GitHub Copilot. A free tier works for trying this out; check your plan at [github.com/features/copilot](https://github.com/features/copilot).
+## Create a Dev Space for SAP Fiori Apps
 
-### Node.js (LTS)
+Next, create a preconfigured dev space tailored for SAP Fiori development by following this tutorial:
 
-1. Download and install the latest **LTS** version of Node.js from https://nodejs.org/.
+👉 [Create a Dev Space for SAP Fiori Apps](https://developers.sap.com/tutorials/appstudio-devspace-fiori-create)
 
-2. Verify the installation from a terminal:
+Follow the tutorial end-to-end to:
 
-    ```bash
-    node --version
-    npm --version
-    ```
+1. Open the SAP Business Application Studio dev space manager.
+2. Click **Create Dev Space**.
+3. Enter a dev space **name** (for example `AgenticAppDevelopment`).
+4. Choose **SAP Fiori** as the application type.
+5. Click **Create Dev Space** and wait until the dev space status is **RUNNING**.
+6. Click the dev space name to open it, and accept any legal/privacy prompts.
 
-### SAP Fiori tools - Extension Pack
+> [!NOTE]
+> After a period of idle time the dev space is automatically stopped. To restart it, open the dev space manager, click the **Play** icon next to your dev space, and then click the dev space name to open it.
 
-1. In VS Code, open the **Extensions** view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+## Open your project folder
 
-2. Search for **SAP Fiori tools - Extension Pack** and click **Install**.
+1. Select the **explorer icon** on the left side.
 
-    This extension pack bundles the SAP Fiori generators, Application Modeler, Guided Development, XML/annotation tooling, and more.
+    ![image](images/ex0img10.png)
 
-    > **Note:** The **MCP server for SAP Fiori** is pre-installed and enabled out of the box via the **SAP Fiori tools - Application Modeler** extension (included in this extension pack). No additional installation is required.
+2. Select **Open Folder**.
 
-3. Reload VS Code if prompted.
+    ![image](images/ex0img11.png)
 
-## Configure GitHub Copilot (AI Client)
+3. Select the **projects** folder from the drop down.
 
-GitHub Copilot Chat is a built-in extension in VS Code and part of standard VS Code installation. You only need to sign in and pick a model.
+    ![image](images/ex0img12.png)
 
-1. Sign in with your personal or work GitHub account.
-2. Open Copilot Chat by opening the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and running **Chat: Focus on Chat View**.
-3. Click the model dropdown at the bottom of the chat panel.
-4. Select a model of your choice based on your plan.
-6. Enable the required Copilot settings for this tutorial:
+4. Click **OK** and your window will reload.
 
-    1. Open the Command Palette and run **Preferences: Open User Settings (JSON)**.
-    2. Add the following entries to your `settings.json` at the end (merge them with any existing settings):
+    ![image](images/ex0img13.png)
 
-        ```json
-          "chat.editor.localAgent.enabled": true,
-          "chat.defaultToCopilotHarness": false,
-          "chat.editor.preferCopilotHarness": false
+5. Enable **Clipboard access** for the SBAS instance in the Chrome browser.
+
+    ![image](images/ex0img28.png)
+
+6. Unzip [`Images.zip`](../../Images.zip) into your workspace so the sample images are available for the upcoming exercises.
+
+    1. Download [`Images.zip`](../../Images.zip) to your local machine.
+    2. Drag and drop Images.zip in to projects in the SBAS explorer.
+    3. Open a terminal in SBAS. then run:
+
+        ```bash
+        unzip Images.zip.
         ```
 
-    3. Save the file and reload VS Code.
-    4. Open Copilot Chat and confirm that **Local** is selected in the agent harness (shown in the chat input area).
-
-    ![local-agent](./images/local-agent.png)
+    4. Confirm that an `Images` folder (with the screenshots) now appears in the explorer.
 
 
-## Install MCP Server for CAP
-
-1. In VS Code, open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **MCP: Browse MCP Servers**.
-2. In the MCP servers search box, type **cap mcp server**, then click **Install** to add it to your configuration.
-
-    ![cap-mcp](./images/cap-mcp-server.png)
-
-## Check that both MCP servers respond
-
-1. Open Copilot Chat in VS Code and ensure you are in **agent** mode.
-2. Send the following prompt:
-
-    ```text
-    
-    Run a smoke test on the CAP and SAP Fiori MCP documentation search tools using the query "hierarchy table" (3 results per server). Return a table with columns: MCP Server, Result Count, Available, Connected.
-
-    ```
-
-3. Confirm that the table includes both the **Fiori** and **CAP** MCP servers and reports each server's result count, availability, and connection status. If either server is unavailable or not connected, revisit the installation steps above.
-
-    ![smoke-test-mcp-server](./images/smoke-test-mcp-server.png)
 
 ## Install Skills for CAP and SAP Fiori Application Development
 
-To enhance AI assistance with CAP and SAP Fiori development patterns and best practices, install the corresponding skills:
+To enhance AI assistance with CAP and SAP Fiori development patterns and best practices, install the corresponding skills into your project:
 
-1. Open the integrated terminal in VS Code.
-2. Run the following command to install the skills for CAP development:
+1. Open the integrated terminal in SBAS.
+
+2. Install the **CAP** development skills:
 
     ```bash
     npx skills add https://github.com/capire/skills.git
@@ -99,7 +86,7 @@ To enhance AI assistance with CAP and SAP Fiori development patterns and best pr
 
     Follow the interactive prompts and choose **Project** as the installation scope.
 
-3. Run the following command to install the SAP Fiori development skills:
+3. Install the **SAP Fiori** development skills:
 
     ```bash
     npx -y skills add https://github.com/SAP/open-ux-tools/tree/main/plugins-coding-agents/fiori/skills --skill '*'
@@ -107,27 +94,17 @@ To enhance AI assistance with CAP and SAP Fiori development patterns and best pr
 
     Follow the interactive prompts and choose **Project** as the installation scope.
 
-## Open your projects folder
+> [!NOTE]
+> Installing skills at **Project** scope keeps them scoped to this workspace, so AI Chat can pick up CAP and SAP Fiori guidance automatically whenever you work in this project.
 
-In the next exercises you will use AI to **generate a new project** inside this projects folder — it should be empty at this point.
+4. Ensure that the Projects folder has following content
 
-1. Create an empty local folder named `projects` anywhere on your local system (for example `~/user/projects` on macOS/Linux or `C:\user\projects` on Windows).
-
-2. Download the **Images.zip** file and extract it into your `projects` folder:
-    - Download [Images.zip](../../Images.zip)
-    - Extract the contents into the `projects` folder
-    - You should now have an `Images` subfolder containing the exercise images
-
-3. In VS Code, choose **File > Open Folder…** and select the `projects` folder.
-
-    ![explorer](./images/explorer.png)
-
-4. If VS Code asks about trusting the folder, confirm **Yes, I trust the authors**.
+    ![image](images/explorer.png)
 
 
 ## Summary
 
-You have successfully set up your AI development environment with Visual Studio Code, installed the SAP Fiori tools - Extension Pack and Node.js, installed the **sap-ux-fiori-tools** Copilot plugin, and signed in to the built-in GitHub Copilot with model of your choice.
+You have successfully set up your AI development environment with SAP Business Application Studio, configured GitHub Copilot, and installed the CAP and SAP Fiori development skills.
 
 Continue to - [Exercise 1.0 - Create CAP Project and Fiori List Report App based on Image](../ex1.0/README.md)
 

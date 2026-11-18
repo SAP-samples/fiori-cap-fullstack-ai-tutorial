@@ -1,32 +1,33 @@
 # Create CAP Project and Fiori List Report App based on Image
 
-1. Drag and drop the image [manage-travels-list-report.png](../../manage-travels-list-report.png) from the Images folder into the Copilot Chat window to attach it as context.
+In this exercise you will create a CAP project and a SAP Fiori List Report application from a reference screenshot.
+
+1. Drag and drop the image [manage-travels-list-report.png](../../manage-travels-list-report.png) from the `Images` folder into the Copilot Chat window to attach it as context.
 
     ![drop](./images/drop-image.png)
 
-
-2. Copy and paste the following prompt into the task input and execute the task:
+2. Copy and paste the following prompt into the chat input and execute it:
 
     ```
     Extract data from the attached Image. Do not inspect any other image files in the workspace.
     ```
+
 3. Verify that the extracted data matches the image.
 
     ![extracted data](./images/extracted-data.png)
 
-4. Copy and paste the following prompt into the task input and execute the task:
+4. Copy and paste the following prompt into the chat input and execute it to generate the CAP project:
 
     ```
-    /cap-developer Generate a new CAP Node.js project based on the extracted data.
-    - Include both a technical key and a business key for every entity.
-    - Use USD as the currency throughout the application.
-    - Apply criticality to the travel status.
-    - Track your work with a to-do list.
+    /cap-developer Generate CAP NodeJs project based on extracted data.
+    - Include technical key and business key for all entities.
+    - Use USD as currency throughout the application.
+    - Apply criticality for travel status
     ```
 
 5. Copilot generates the CAP project by applying the guidelines defined in the `cap-developer` skill.
 
-    ![cap-project-generation.png](./images/cap-project-generation.png)
+    ![cap-project-generation](./images/cap-project-generation.png)
 
 6. Click **Allow** when prompted to run Bash commands.
 
@@ -34,18 +35,19 @@
 
 8. Confirm that the CAP project has been successfully created in your workspace.
 
-9. Copy and paste the following prompt into the task input and execute the task:
+9. Copy and paste the following prompt into the chat input and execute it to generate the SAP Fiori app:
 
     ```
-    /sap-fiori-app-development Generate SAP Fiori app based on cap project and 
-    - SAP Fiori app should match extracted data from the image(table colums, filters etc)
+    /sap-fiori-app-development Generate SAP Fiori app based on cap project and
+    - SAP Fiori app should match extracted data from the image (table columns, filters etc.)
     - Use UI5 version 1.148.12
-    - Use USD as currency throughout the application 
+    - Use USD as currency throughout the application
     - Consult available MCP servers.
     ```
 
-10. Copilot generates the SAP Fiori app by applying the guidelines defined in the sap-fiori-app-development skill.
-    ![fiori-app-generation.png](./images/fiori-app-generation.png)
+10. Copilot generates the SAP Fiori app by applying the guidelines defined in the `sap-fiori-app-development` skill.
+
+    ![fiori-app-generation](./images/fiori-app-generation.png)
 
 11. To run the application, click the **Insert into Terminal** button when Copilot presents the watch command.
 
@@ -79,12 +81,31 @@
 
         ![watch script](./images/watch-script.png)
 
-2. If HTTP port 4004 is already in use, press `Enter` to restart preview with a different port number.
+2. `ENOSPC: System limit for number of file watchers reached`
+
+    ![system limit error](./images/system-limit-error.png)
+
+    Add the following script to the **package.json** file:
+
+    ```
+    "cds": {
+        "watch": {
+            "excludes": [
+                "**/node_modules",
+                "**/target",
+                "db/data.sqlite"
+            ]
+        }
+    }
+    ```
+    ![package json](./images/package-json-entry.png)
+
+3. If HTTP port 4004 is already in use, press `Enter` to restart preview with a different port number.
 
 > [!NOTE]
 > Ensure that you either use 4004 or the system-assigned port for the preview. Check terminal instances and delete any duplicate processes running to preview the application.
 
-3. If the application prompts for authentication, use username: `dummy` and password: `dummy`.
+4. If the application prompts for authentication, use username: `dummy` and password: `dummy`.
 
 ## Summary
 
