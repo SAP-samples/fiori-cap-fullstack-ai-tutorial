@@ -1,41 +1,36 @@
-# SAP-samples/repository-template
-This default template for SAP Samples repositories includes files for README, LICENSE, and REUSE.toml. All repositories on github.com/SAP-samples will be created based on this template.
+# Build a SAP Fiori Elements App using AI on VS Code (CAP)
 
-# Containing Files
+## Overview
 
-1. The LICENSE file:
-In most cases, the license for SAP sample projects is `Apache 2.0`.
+You will gain comprehensive knowledge of AI-assisted full-stack development and learn how to kickstart SAP Fiori Elements application development using the **SAP Cloud Application Programming Model (CAP)**.
 
-2. The REUSE.toml file: 
-The [Reuse Tool](https://reuse.software/) must be used for your samples project. You can find the REUSE.toml in the project initial. Please replace the parts inside the single angle quotation marks < > by the specific information for your repository.
+Throughout the exercises, we will use **GitHub Copilot in VS Code** as our AI coding assistant.
 
-3. The README.md file (this file):
-Please edit this file as it is the primary description file for your project. You can find some placeholder titles for sections below.
+When developing SAP Fiori applications with large language models (LLMs), you may occasionally encounter technical errors when invoking MCP server tools. GitHub Copilot and your chosen LLM can help you analyze errors, troubleshoot issues, and identify possible solutions.
 
-# [Title]
-<!-- Please include descriptive title -->
+**MCP Servers Used**
 
-<!--- Register repository https://api.reuse.software/register, then add REUSE badge:
-[![REUSE status](https://api.reuse.software/badge/github.com/SAP-samples/REPO-NAME)](https://api.reuse.software/info/github.com/SAP-samples/REPO-NAME)
--->
+- **MCP Server for CAP :** Supports CAP application development by providing AI assistants with tools and context for working with CAP projects, CDS models, services, and related development tasks.
+- **MCP Server for SAP Fiori :** Supports SAP Fiori application development by providing tools that help AI assistants create and enhance SAP Fiori Elements applications, work with OData services and metadata, and apply SAP Fiori development best practices.
 
-## Description
-<!-- Please include SEO-friendly description -->
+## Exercises
 
-## Requirements
+Begin your exercises here. At the end of each section, there is a link to continue to the next section.
 
-## Download and Installation
+- [Getting Started - Set up your AI Development Environment](./exercises/ex0/)
 
-## Known Issues
-<!-- You may simply state "No known issues. -->
+- [Exercise 1 - Create CAP Project and Fiori List Report App based on Image](./exercises/ex1.0/)
+    - [Exercise 1.1 Enable automatic data loading in List Report](./exercises/ex1.1/)
+    - [Exercise 1.2 Add new column destination to list report table](./exercises/ex1.2/)
+    - [Exercise 1.3 Add Analytical chart to list report page](./exercises/ex1.3/)
 
-## How to obtain support
-[Create an issue](https://github.com/SAP-samples/<repository-name>/issues) in this repository if you find a bug or have questions about the content.
- 
-For additional support, [ask a question in SAP Community](https://answers.sap.com/questions/ask.html).
+- [Exercise 2 - Modify travel object page based on Image](./exercises/ex2.0/)
+    - [Exercise 2.1 Add Custom Section with RichTextEditor Building Block](./exercises/ex2.1/)
+
+- [Exercise 3 - Add Object Page for Booking Details](./exercises/ex3.0/)
 
 ## Contributing
 If you wish to contribute code, offer fixes or improvements, please send a pull request. Due to legal reasons, contributors will be asked to accept a DCO when they create the first pull request to this project. This happens in an automated fashion during the submission process. SAP uses [the standard DCO text of the Linux Foundation](https://developercertificate.org/).
 
 ## License
-Copyright 2026 SAP SE or an SAP affiliate company and fiori-cap-fullstack-ai-tutorial contributors. Please see our [LICENSE](LICENSE) for copyright and license information. Detailed information including third-party components and their licensing/copyright information is available [via the REUSE tool](https://api.reuse.software/info/github.com/SAP-samples/fiori-cap-fullstack-ai-tutorial).
+Copyright (c) 2026 SAP SE or an SAP affiliate company. All rights reserved. This project is licensed under the Apache Software License, version 2.0 except as noted otherwise in the [LICENSE](LICENSE) file.
